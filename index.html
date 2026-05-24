@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>J00S GARCIA · DJ</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --neon: #00FFD1;
+    --neon2: #FF00C8;
+    --dark: #060610;
+    --dark2: #0d0d20;
+    --glass: rgba(255,255,255,0.04);
+    --glass-border: rgba(255,255,255,0.10);
+  }
+
+  html, body {
+    min-height: 100%;
+    background: var(--dark);
+    color: #fff;
+    font-family: 'Rajdhani', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ANIMATED BG */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 20% 20%, rgba(0,255,209,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 50% at 80% 80%, rgba(255,0,200,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 80% 60% at 50% 50%, rgba(6,6,30,1) 0%, transparent 100%);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* GRID LINES */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,255,209,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,255,209,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 4rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* EQUALIZER BARS - decorative */
+  .eq-bars {
+    display: flex;
+    gap: 4px;
+    align-items: flex-end;
+    height: 30px;
+    margin-bottom: 1.5rem;
+    opacity: 0.7;
+  }
+  .eq-bar {
+    width: 4px;
+    background: var(--neon);
+    border-radius: 2px;
+    animation: eq-bounce 0.8s ease-in-out infinite alternate;
+    box-shadow: 0 0 6px var(--neon);
+  }
+  .eq-bar:nth-child(1) { height: 12px; animation-delay: 0s; }
+  .eq-bar:nth-child(2) { height: 22px; animation-delay: 0.1s; }
+  .eq-bar:nth-child(3) { height: 30px; animation-delay: 0.2s; }
+  .eq-bar:nth-child(4) { height: 18px; animation-delay: 0.3s; }
+  .eq-bar:nth-child(5) { height: 26px; animation-delay: 0.15s; }
+  .eq-bar:nth-child(6) { height: 14px; animation-delay: 0.25s; }
+  .eq-bar:nth-child(7) { height: 30px; animation-delay: 0.05s; }
+  .eq-bar:nth-child(8) { height: 20px; animation-delay: 0.35s; }
+  .eq-bar:nth-child(9) { height: 10px; animation-delay: 0.4s; }
+  @keyframes eq-bounce {
+    from { transform: scaleY(0.3); opacity: 0.4; }
+    to   { transform: scaleY(1);   opacity: 1; }
+  }
+
+  /* AVATAR */
+  .avatar-wrap {
+    position: relative;
+    width: 110px;
+    height: 110px;
+    margin-bottom: 1rem;
+    animation: fadeDown 0.7s ease both;
+  }
+  .avatar-ring {
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    background: linear-gradient(135deg, var(--neon), var(--neon2)) border-box;
+    -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: destination-out;
+    mask-composite: exclude;
+    animation: spin 4s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .avatar {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #1a1a3e, #0d0d20);
+    border: 2px solid rgba(0,255,209,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem;
+    color: var(--neon);
+    letter-spacing: 0.05em;
+    text-shadow: 0 0 20px var(--neon);
+    overflow: hidden;
+  }
+  .avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+
+  /* NAME */
+  .dj-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    letter-spacing: 0.12em;
+    line-height: 1;
+    color: #fff;
+    text-shadow: 0 0 30px rgba(0,255,209,0.4);
+    animation: fadeDown 0.7s 0.1s ease both;
+    margin-bottom: 0.2rem;
+  }
+  .dj-name span { color: var(--neon); }
+
+  .dj-tag {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 0.3rem;
+    animation: fadeDown 0.7s 0.15s ease both;
+  }
+
+  .dj-bio {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.55);
+    text-align: center;
+    max-width: 320px;
+    margin-bottom: 2.2rem;
+    line-height: 1.5;
+    animation: fadeDown 0.7s 0.2s ease both;
+  }
+
+  /* LINKS */
+  .links-list {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .link-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.3rem;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+    text-decoration: none;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s, background 0.2s;
+    backdrop-filter: blur(10px);
+    animation: fadeUp 0.6s ease both;
+  }
+  .link-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.03), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.5s;
+  }
+  .link-card:hover::before { transform: translateX(100%); }
+  .link-card:hover {
+    transform: translateY(-3px) scale(1.01);
+    border-color: var(--accent, var(--neon));
+    background: rgba(255,255,255,0.07);
+  }
+  .link-card:hover .link-glow {
+    opacity: 1;
+  }
+
+  .link-glow {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--accent, var(--neon));
+    box-shadow: 0 0 12px var(--accent, var(--neon));
+    border-radius: 14px 0 0 14px;
+    opacity: 0.5;
+    transition: opacity 0.2s;
+  }
+
+  .link-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.06);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .link-icon svg { width: 22px; height: 22px; }
+
+  .link-info { flex: 1; }
+  .link-platform {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent, var(--neon));
+    line-height: 1;
+    margin-bottom: 2px;
+  }
+  .link-label {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+    line-height: 1.2;
+  }
+
+  .link-arrow {
+    color: rgba(255,255,255,0.3);
+    font-size: 1.1rem;
+    transition: transform 0.2s, color 0.2s;
+  }
+  .link-card:hover .link-arrow {
+    transform: translateX(4px);
+    color: var(--accent, var(--neon));
+  }
+
+  /* STAGGER ANIMATIONS */
+  .link-card:nth-child(1) { animation-delay: 0.25s; }
+  .link-card:nth-child(2) { animation-delay: 0.32s; }
+  .link-card:nth-child(3) { animation-delay: 0.39s; }
+  .link-card:nth-child(4) { animation-delay: 0.46s; }
+  .link-card:nth-child(5) { animation-delay: 0.53s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* FOOTER */
+  .footer {
+    margin-top: 2.5rem;
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.2);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    animation: fadeUp 0.6s 0.7s ease both;
+  }
+
+  /* PULSE DOT */
+  .live-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: var(--neon);
+    border-radius: 50%;
+    margin-right: 5px;
+    box-shadow: 0 0 8px var(--neon);
+    animation: pulse-dot 1.5s ease-in-out infinite;
+    vertical-align: middle;
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%       { opacity: 0.4; transform: scale(0.7); }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Equalizer -->
+  <div class="eq-bars">
+    <div class="eq-bar"></div>
+    <div class="eq-bar"></div>
+    <div class="eq-bar"></div>
+    <div class="eq-bar"></div>
+    <div class="eq-bar"></div>
+    <div class="eq-bar"></div>
+    <div class="eq-bar"></div>
+    <div class="eq-bar"></div>
+    <div class="eq-bar"></div>
+  </div>
+
+  <!-- Avatar -->
+  <div class="avatar-wrap">
+    <div class="avatar-ring"></div>
+    <div class="avatar">JG</div>
+  </div>
+
+  <h1 class="dj-name">J<span>00</span>S</h1>
+  <div class="dj-tag">· DJ · Producer · El Salvador ·</div>
+  <p class="dj-bio">
+    <span class="live-dot"></span>Música que mueve. Sígueme en todas mis plataformas y no te pierdas ningún mix.
+  </p>
+
+  <!-- LINKS -->
+  <div class="links-list">
+
+    <!-- TikTok -->
+    <a href="https://www.tiktok.com/@joos_garcia?_r=1&_t=ZS-96QRQxAkZe9" target="_blank" rel="noopener" class="link-card" style="--accent:#00FFD1;">
+      <div class="link-glow"></div>
+      <div class="link-icon">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.32 6.32 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.22 8.22 0 0 0 4.81 1.54V6.78a4.85 4.85 0 0 1-1.04-.09z" fill="#00FFD1"/>
+        </svg>
+      </div>
+      <div class="link-info">
+        <div class="link-platform">TikTok</div>
+        <div class="link-label">@joos_garcia</div>
+      </div>
+      <div class="link-arrow">›</div>
+    </a>
+
+    <!-- Instagram -->
+    <a href="https://www.instagram.com/joos_garciasv?igsh=cW95NGhkajdxNjEx" target="_blank" rel="noopener" class="link-card" style="--accent:#FF00C8;">
+      <div class="link-glow"></div>
+      <div class="link-icon">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="2" width="20" height="20" rx="5" stroke="#FF00C8" stroke-width="2"/>
+          <circle cx="12" cy="12" r="5" stroke="#FF00C8" stroke-width="2"/>
+          <circle cx="17.5" cy="6.5" r="1.5" fill="#FF00C8"/>
+        </svg>
+      </div>
+      <div class="link-info">
+        <div class="link-platform">Instagram</div>
+        <div class="link-label">@joos_garciasv</div>
+      </div>
+      <div class="link-arrow">›</div>
+    </a>
+
+    <!-- SoundCloud -->
+    <a href="https://on.soundcloud.com/EFU7ywQuvOkB1iu4LY" target="_blank" rel="noopener" class="link-card" style="--accent:#FF6600;">
+      <div class="link-glow"></div>
+      <div class="link-icon">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M1 14.5a3.5 3.5 0 0 0 3.5 3.5H18a4 4 0 0 0 .93-7.89A6.5 6.5 0 0 0 7.5 9.17V9a3.5 3.5 0 0 0-6.5 1.8V14.5z" stroke="#FF6600" stroke-width="1.8" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="link-info">
+        <div class="link-platform">SoundCloud</div>
+        <div class="link-label">J00S · Escucha mis mixes</div>
+      </div>
+      <div class="link-arrow">›</div>
+    </a>
+
+    <!-- Spotify -->
+    <a href="https://open.spotify.com/user/317b5fwirtb3xbt22dsg32s23qdm?si=rlu8KgfkReq3k6SP7Hoyhg" target="_blank" rel="noopener" class="link-card" style="--accent:#1DB954;">
+      <div class="link-glow"></div>
+      <div class="link-icon">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="10" stroke="#1DB954" stroke-width="2"/>
+          <path d="M7 10.5c3-1 5.5-1 8.5.5M7.5 13c2.5-.8 4.5-.8 7.5.5M8 15.5c2-.6 3.5-.6 6 .3" stroke="#1DB954" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="link-info">
+        <div class="link-platform">Spotify</div>
+        <div class="link-label">DJ J00S · Playlists</div>
+      </div>
+      <div class="link-arrow">›</div>
+    </a>
+
+    <!-- Blog -->
+    <a href="https://djjoos.blogspot.com/2021/08/hey-bienvenido-mi-blog-buena-suerte-te.html" target="_blank" rel="noopener" class="link-card" style="--accent:#9B59FF;">
+      <div class="link-glow"></div>
+      <div class="link-icon">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="3" y="4" width="18" height="16" rx="3" stroke="#9B59FF" stroke-width="2"/>
+          <path d="M7 8h10M7 12h7M7 16h5" stroke="#9B59FF" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="link-info">
+        <div class="link-platform">Blog</div>
+        <div class="link-label">DJ J00S · Mi historia</div>
+      </div>
+      <div class="link-arrow">›</div>
+    </a>
+
+  </div>
+
+  <div class="footer">© 2024 J00S Garcia · All rights reserved</div>
+</div>
+
+</body>
+</html>
